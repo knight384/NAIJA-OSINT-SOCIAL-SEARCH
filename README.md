@@ -1,225 +1,134 @@
-# NAIJA-OSINT-SOCIAL-SEARCH
-A powerful OSINT (Open-Source Intelligence) tool for searching usernames across 50+ social media platforms, with AI-powered analysis and Google dorking capabilities.
+# 🔍 NAIJA-OSINT-SOCIAL-SEARCH
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red)
 
-- - - 
+A powerful, production-ready OSINT (Open-Source Intelligence) tool for searching usernames across multiple social media platforms. Featuring AI-powered analysis, automated Google Dorking capabilities, and an interactive Streamlit dashboard.
 
+---
 
+## 📖 Project Overview
 
+The **Unified Social Search Engine** is a comprehensive tool designed for digital investigators, cybersecurity professionals, and OSINT researchers. It allows you to rapidly search for a username across dozens of social media platforms simultaneously, providing a centralized, visual dashboard of a person's digital footprint.
+
+This project offers two interfaces:
+1. **Streamlit Web Dashboard:** A modern, interactive web application (Production Ready).
+2. **Tkinter Desktop App:** The legacy desktop GUI.
+
+---
+
+## ✨ Features
+
+- **Multi-Platform Search:** Simultaneously check social media platforms for username existence.
+- **AI-Powered Analysis:** Generate intelligent insights about search results using OpenAI or OpenRouter LLMs.
+- **Google Dorking Integration:** Automatically generate Advanced Google search queries for deeper investigation.
+- **Interactive Visualizations:** Analyze results using interactive Plotly charts.
+- **Export Data:** Download comprehensive search results to CSV format.
+- **Robust Scraping:** Utilizes both `requests` and headless `Selenium` for robust verification.
 
-## Table of Contents
+---
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Importance in OSINT & Cybersecurity](#-importance-in-osint--cybersecurity)
-- [Installation](#-installation) 
-- [Usage](#-usage)
-- [Platforms Supported](#-platforms-supported)
-- [Google Dorking](#-google-dorking)
-- [AI Analysis](#-ai-analysis)
-- [Contributing](#-contributing)
-- [Disclaimer](#-disclaimer)
+## 🏗️ Architecture & Folder Structure
 
-## Overview
+The application separates business logic from the UI layer to allow both the Streamlit web app and Tkinter desktop app to coexist.
 
-The Unified Social Search Engine is a comprehensive tool designed for digital investigators, cybersecurity professionals, and OSINT researchers. It allows you to quickly search for a username across multiple social media platforms simultaneously, providing a centralized view of a person's digital footprint.
+```text
+NAIJA-OSINT-SOCIAL-SEARCH/
+├── app.py                   # Streamlit Web Application (Main Entry)
+├── naijaosintsocial_search.py # Legacy Tkinter Desktop App
+├── search_engine.py         # Search Orchestration & Callbacks
+├── scraper.py               # Request & Selenium logic
+├── browser.py               # Headless WebDriver configuration
+├── ai_summary.py            # AI Integration (OpenAI/OpenRouter)
+├── platforms.py             # Supported platforms definitions
+├── google_dorks.py          # Dork generation logic
+├── config.py                # Configuration & Env management
+├── logger.py                # Safe logging setup
+├── utils.py                 # Core utilities
+├── .env.example             # Template for environment variables
+└── requirements.txt         # Pinned production dependencies
+```
 
-- - - 
+---
 
-## Features
+## ⚙️ Installation & Local Setup
 
-- **Multi-Platform Search**: Check 50+ social media platforms with a single query
-  
-- **AI-Powered Analysis**: Get intelligent insights about search results using OpenAI GPT
-  
-- **Google Dorking Integration**: Perform advanced Google searches directly from the tool
-  
-- **User-Friendly GUI**: Intuitive interface with progress tracking and color-coded results
+### 1. Prerequisites
+- Python 3.8+
+- Chrome browser (required for Selenium)
 
-- **Customizable Platform Selection**: Choose which platforms to search
-  
-- **Export Results**: Save findings for further analysis
-  
-- **Cross-Platform**: Works on Windows, macOS, and Linux
+### 2. Clone the repository
+```bash
+git clone https://github.com/yourusername/NAIJA-OSINT-SOCIAL-SEARCH.git
+cd NAIJA-OSINT-SOCIAL-SEARCH
+```
 
-- - - 
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
 
-## Importance in OSINT & Cybersecurity
+### 4. Environment Variables
+Copy the `.env.example` file to create your own `.env` configuration file:
+```bash
+cp .env.example .env
+```
 
-### For OSINT Investigators:
+| Variable | Description | Required | Default |
+|----------|-------------|----------|---------|
+| `OPENAI_API_KEY` | Your standard OpenAI API key | No | None |
+| `OPENROUTER_API_KEY` | OpenRouter API Key for alternative LLMs | No | None |
+| `SEARCH_DELAY` | Delay between requests to avoid rate limits | No | 0.5 |
+| `DEBUG` | Enable advanced debug logging | No | False |
+| `LOG_LEVEL` | Logging verbosity (INFO, DEBUG, ERROR) | No | INFO |
 
-- **Digital Footprint Analysis**: Quickly map a subject's presence across social media
-  
-- **Time Efficiency**: Reduce search time from hours to minutes
-  
-- **Pattern Recognition**: Identify behavior patterns across platforms
-  
-- **Evidence Collection**: Document digital presence for investigations
+---
 
-- - - 
+## 🚀 Usage
 
-### For Cybersecurity Professionals:
+### Running the Streamlit Web Application
+To run the modern web dashboard locally:
+```bash
+streamlit run app.py
+```
 
-- **Threat Intelligence**: Identify potential threats across social platforms
-  
-- **Brand Protection**: Monitor for impersonation accounts
-  
-- **Incident Response**: Quickly assess an attacker's digital presence
-  
-- **Attack Surface Mapping**: Understand an individual's or organization's online exposure
+### Running the Tkinter Desktop Application
+To run the legacy desktop GUI:
+```bash
+python naijaosintsocial_search.py
+```
 
-- - -
-### For Law Enforcement:
+---
 
-- **Investigation Tool**: Gather intelligence on persons of interest
-  
-- **Evidence Documentation**: Create reproducible search processes
-  
-- **Time-Stamped Results**: Maintain investigation integrity with timestamps
+## ☁️ Render Deployment
 
-- - - 
+This application is configured and ready for 1-click deployment on [Render](https://render.com/).
 
-## Installation
+### Deployment Checklist:
+1. Create a new **Web Service** on Render connected to your GitHub repository.
+2. Set the **Build Command**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Set the **Start Command**:
+   ```bash
+   streamlit run app.py --server.port=$PORT --server.address=0.0.0.0
+   ```
+4. **Environment Variables**: Add any required environment variables (e.g., `OPENAI_API_KEY`) in the Render dashboard.
 
-### Prerequisites
+Once deployed, the app will automatically bind to the port Render assigns it and expose it securely.
 
-- Python 3.8 or higher
-  
-- Chrome browser (for Selenium functionality)
-  
-- OpenAI API key (optional, for AI features)
+---
 
-- - - 
+## 🛠️ Troubleshooting
 
-### Step-by-Step Installation
+- **Selenium Timeouts:** If searches fail on Selenium platforms, ensure Google Chrome is installed on the host machine.
+- **Rate Limiting:** If all platforms return "Error", you may be IP-blocked. Increase the `SEARCH_DELAY` environment variable.
+- **Streamlit Re-runs:** If the app freezes, ensure your terminal is not suspending the process.
 
-**Manual Installation**:
+---
 
-- Follow the link below, copy and install the tool script manually:
+## 📄 License
 
-**https://gist.github.com/techenthusiast167/c8de440b76c72e3b4ba73ffdf2110344**
-
-
-**Install Dependencies**:
-
-    pip install requests beautifulsoup4  selenium webdriver-manager openai pillow
-
-- For **ChromeDriver** issues, you might need to install Chrome browser:
-
-- **Linux**: sudo apt-get install google-chrome-stable
-  
-- - - 
-
-**Run the application**:
-
-    python naijaosintsocial_search.py
-
-- - -
-
-**Usage**:
-
-- Enter a username in the search field
-Select platforms to search (check/uncheck as needed)
-
-- Click Search to begin the scan
-  
-- Review results in the table view
-
-- Use Google Dorking for advanced search techniques
-  
-- View AI Analysis for insights about the results
-
-- - - 
-
-**Google Dorking Features**:
-
-- **Basic dorking**: Quick searches for the username
-
-- **Advanced dorking**: Custom queries with platform-specific searches
-  
-- **Custom dorking**: Create your own search queries
-
-- - - 
-
-**AI Analysis**:
-
-- Requires OpenAI API key (set in Settings)
-
-- Provides behavioral analysis based on platform presence
-
-- Suggests additional investigation avenues
-
-- - - 
-
-**Platforms Supported**
-
-The tool currently supports searching across 50+ platforms including:
-
-- **Social Media**: Facebook, Twitter, Instagram, LinkedIn, TikTok
-
-- **Professional**: GitHub, GitLab, Stack Overflow, Behance, Dribbble
-
-- **Creative**: DeviantArt, Flickr, 500px, Vimeo, YouTube
-
-- **Forums**: Reddit, Pinterest, Medium, Dev.to
-
-- **Music**: Spotify, SoundCloud, Bandcamp, Last.fm
-
-- **Academic**: ResearchGate, Goodreads
-
-- **Communication**: Telegram, Keybase, Snapchat
-
-- - - 
-
-**Configuration**:
-
-OpenAI API Setup:
-
-- Get an API key from OpenAI
-
-- Click the Settings button in the application
-
-- Enter your API key
-
-- Save settings to enable AI analysis
-
-- - -
-
-**Contributing**
-
-We welcome contributions to improve this tool:
-
-- Fork the repository
-
-- Create a feature branch: git checkout -b new-feature
-
-- Make your changes and test thoroughly
-
-- Submit a pull request
-
-- - - 
-
-**Areas for Contribution**:
-
-- Adding new platform support
-
-- Improving detection algorithms
-
-- Enhancing the UI/UX
-
-- Adding export functionality
-
-- Translation to other languages
-
-- - - 
-
-**Disclaimer**
-
-This tool is designed for ethical use only:
-
-- **Legal Compliance**: Use in accordance with all applicable laws and regulations
-
-- **Ethical Guidelines**: Respect privacy and terms of service of platforms
-
-- **Authorization**: Ensure you have proper authorization before investigating
-
-- **Educational Purpose**: Intended for educational and research purposes
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
